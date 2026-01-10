@@ -10,7 +10,11 @@ app.setErrorHandler((error: FastifyError, request, reply) => {
 
 const start = async() => {
     
-    await app.register(cors)
+    await app.register(cors, {
+        origin: "http://localhost:5173",
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    });
+
     await app.register(routes)
 
     try{
